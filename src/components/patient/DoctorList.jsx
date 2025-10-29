@@ -21,6 +21,7 @@ import {
   ManOutlined,
   WomanOutlined,
 } from '@ant-design/icons'
+import AppointmentForm from './AppointmentForm'
 
 const { Search } = Input
 const { Title } = Typography

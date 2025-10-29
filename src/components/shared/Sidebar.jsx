@@ -13,33 +13,35 @@ const Sidebar = ({
 }) => {
   return (
     <>
-      {/* 🔹 Katta ekran uchun Sidebar */}
+      {/* 🔹 Katta ekranlar uchun Sidebar */}
       <Sider
         breakpoint='md'
         collapsedWidth='0'
         trigger={null}
-        className='hidden md:block'
+        style={{
+          background: '#001529',
+          minHeight: '100vh',
+          position: 'sticky',
+          top: 0,
+          left: 0,
+          display: 'block',
+        }}
+        className='sidebar-desktop'
       >
         <div
           style={{
             textAlign: 'center',
-            height: '64px',
+            height: 64,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
+            fontWeight: 'bold',
+            color: 'white',
           }}
         >
-          <span
-            style={{
-              color: 'white',
-              textAlign: 'center',
-              padding: 10,
-              fontWeight: 'bold',
-            }}
-          >
-            {logo}
-          </span>
+          {logo}
         </div>
+
         <Menu
           theme='dark'
           mode='inline'
@@ -57,6 +59,7 @@ const Sidebar = ({
         onClose={onClose}
         open={mobileOpen}
         bodyStyle={{ padding: 0 }}
+        width={220}
       >
         <Menu
           theme='light'

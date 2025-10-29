@@ -6,16 +6,17 @@ const { Header } = Layout
 
 const AppHeader = ({ title, onLogout, onMenuToggle }) => {
   const dropdownMenu = (
-    <Menu>
-      <Menu.Item
-        key='logout'
-        icon={<LogoutOutlined />}
-        danger
-        onClick={onLogout}
-      >
-        Chiqish
-      </Menu.Item>
-    </Menu>
+    <Menu
+      items={[
+        {
+          key: 'logout',
+          icon: <LogoutOutlined />,
+          danger: true,
+          label: 'Chiqish',
+          onClick: onLogout,
+        },
+      ]}
+    />
   )
 
   return (
@@ -24,10 +25,10 @@ const AppHeader = ({ title, onLogout, onMenuToggle }) => {
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
-        backgroundColor: '#dfdfdf',
+        backgroundColor: '#ffffff',
         boxShadow: '0 3px 7px rgba(0, 0, 0, 0.05)',
         padding: '0 16px',
-        height: '64px',
+        height: 64,
         position: 'sticky',
         top: 0,
         zIndex: 100,
@@ -35,16 +36,19 @@ const AppHeader = ({ title, onLogout, onMenuToggle }) => {
     >
       {/* Chap: menyu tugmasi + sarlavha */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-        {/* 🔹 Mobil uchun menyu tugmasi */}
+        {/* 🔹 Mobil menyu tugmasi (faqat kichik ekranlarda ko‘rinadi) */}
         <Button
           type='text'
-          icon={<MenuOutlined style={{ fontSize: 16 }} />}
+          icon={<MenuOutlined style={{ fontSize: 18 }} />}
           onClick={onMenuToggle}
-          className='md:hidden'
+          style={{
+            display: 'none',
+          }}
+          className='menu-toggle-btn'
         />
         <h2
           style={{
-            fontSize: '16px',
+            fontSize: 16,
             fontWeight: 600,
             margin: 0,
             overflow: 'hidden',

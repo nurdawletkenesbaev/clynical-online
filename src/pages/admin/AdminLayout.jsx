@@ -48,13 +48,13 @@ export default function AdminLayout() {
     },
   ]
 
-  // 🔹 Mobil menyuni ochish / yopish
+  // 🔹 Mobil menyuni boshqarish
   const handleMenuToggle = () => setMobileOpen(!mobileOpen)
   const handleMenuClose = () => setMobileOpen(false)
 
   return (
     <Layout style={{ minHeight: '100vh' }}>
-      {/* 🔹 Sidebar */}
+      {/* 🔹 Sidebar — katta ekranlarda Sider, mobil ekranlarda Drawer */}
       <Sidebar
         logo='⚙️ Admin Panel'
         menuItems={menuItems}
@@ -69,12 +69,14 @@ export default function AdminLayout() {
 
       {/* 🔹 Asosiy kontent qismi */}
       <Layout>
+        {/* 🔹 Header */}
         <AppHeader
           title='Admin paneli'
           onLogout={handleLogout}
           onMenuToggle={handleMenuToggle}
         />
 
+        {/* 🔹 Kontent */}
         <Content
           style={{
             backgroundColor: '#f9fafb',

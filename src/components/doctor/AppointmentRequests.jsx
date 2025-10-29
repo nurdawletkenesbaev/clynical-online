@@ -102,13 +102,20 @@ export default function DoctorRequests() {
   }
 
   return (
-    <div style={{ padding: 16, background: '#f5f5f5', minHeight: '100vh' }}>
+    <div
+      style={{
+        padding: '16px',
+        background: '#f5f5f5',
+        minHeight: '100vh',
+      }}
+    >
       <Row justify='center'>
         <Col xs={24} sm={22} md={20} lg={18} xl={16}>
           <Card
             title={
-              <span style={{ fontSize: 22 }}>
-                <ClockCircleOutlined /> Yangi navbatlar
+              <span style={{ fontSize: 20, fontWeight: 600 }}>
+                <ClockCircleOutlined style={{ marginRight: 8 }} />
+                Yangi navbatlar
               </span>
             }
             bordered={false}
@@ -130,28 +137,27 @@ export default function DoctorRequests() {
                   key={item.id}
                   style={{
                     marginBottom: 16,
-                    borderRadius: 8,
+                    borderRadius: 10,
                     boxShadow: '0 1px 4px rgba(0,0,0,0.08)',
+                    border: '1px solid #f0f0f0',
                   }}
-                  bodyStyle={{ padding: 16 }}
+                  bodyStyle={{ padding: '16px' }}
                 >
                   <Row gutter={[16, 16]} align='middle'>
                     {/* Avatar */}
-                    <Col xs={24} sm={3} md={2}>
-                      <div style={{ textAlign: 'center' }}>
-                        <Avatar size={64} icon={<UserOutlined />} />
-                      </div>
+                    <Col xs={24} sm={4} md={3} style={{ textAlign: 'center' }}>
+                      <Avatar size={64} icon={<UserOutlined />} />
                     </Col>
 
                     {/* Ma’lumotlar */}
-                    <Col xs={24} sm={13} md={15}>
-                      <div style={{ fontSize: 18, fontWeight: 500 }}>
+                    <Col xs={24} sm={12} md={14}>
+                      <div style={{ fontSize: 17, fontWeight: 500 }}>
                         {item.patientName}
                       </div>
                       <div style={{ color: '#666' }}>{item.visitDate}</div>
                       <div
                         style={{
-                          marginTop: 4,
+                          marginTop: 6,
                           fontSize: 13,
                           color: '#666',
                           wordBreak: 'break-word',
@@ -173,32 +179,32 @@ export default function DoctorRequests() {
                     </Col>
 
                     {/* Tugmalar */}
-                    <Col xs={24} sm={8} md={7}>
-                      <Space
-                        direction='horizontal'
-                        wrap
-                        style={{
-                          width: '100%',
-                          justifyContent: 'flex-end',
-                        }}
+                    <Col
+                      xs={24}
+                      sm={8}
+                      md={7}
+                      style={{
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '8px',
+                      }}
+                    >
+                      <Button
+                        type='primary'
+                        icon={<CheckCircleOutlined />}
+                        onClick={() => handleAccept(item)}
+                        style={{ width: '100%' }}
                       >
-                        <Button
-                          type='primary'
-                          icon={<CheckCircleOutlined />}
-                          onClick={() => handleAccept(item)}
-                          style={{ width: '100%' }}
-                        >
-                          Qabul qilish
-                        </Button>
-                        <Button
-                          danger
-                          icon={<CloseCircleOutlined />}
-                          onClick={() => handleReject(item)}
-                          style={{ width: '100%' }}
-                        >
-                          Rad
-                        </Button>
-                      </Space>
+                        Qabul qilish
+                      </Button>
+                      <Button
+                        danger
+                        icon={<CloseCircleOutlined />}
+                        onClick={() => handleReject(item)}
+                        style={{ width: '100%' }}
+                      >
+                        Rad etish
+                      </Button>
                     </Col>
                   </Row>
                 </Card>
