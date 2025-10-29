@@ -88,7 +88,7 @@ export default function Register() {
           >
             <Select placeholder='Tanlang'>
               <Option value='patient'>Bemor</Option>
-              <Option value='admin'>Admin</Option>
+              {/* <Option value='admin'>Admin</Option> */}
             </Select>
           </Form.Item>
 
