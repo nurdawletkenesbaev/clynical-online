@@ -81,6 +81,7 @@ export default function AdminLayout() {
           style={{
             backgroundColor: '#f9fafb',
             minHeight: 'calc(100vh - 64px)',
+            maxHeight: 'calc(100vh - 64px)',
             overflow: 'auto',
             padding: '1.5rem',
           }}
